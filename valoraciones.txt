@@ -4,10 +4,11 @@ VALORACIÓN INTEGRANTE 1 (Víctor, usuario victorsc-06):
 Me he encargado de administrar el repositorio, añadir a los colaboradores, subir la vista y el front-end y recoger las valoraciones. Lo más difícil fue fusionar las ramas en main por el error "unrelated histories", que resolví con git merge --allow-unrelated-histories. He aprendido a trabajar con ramas que me ha parecido cómodo y a resolver conflictos en equipo.
 
 VALORACIÓN INTEGRANTE 2 (Alba, usuario aduque0):
-Me he encargado de administrar el backend:
-    - El modelo
-    - La base de datos en alwaysdata 
-    - Despliegue del proyecto
+Me he encargado del back-end: el modelo (Model.php), la base de datos en alwaysdata y el despliegue del proyecto por SSH con Git.
+Lo más difícil fue entender cómo conectan las partes entre sí: la base de datos tiene el prefijo de mi usuario, y esos datos tenía que pasárselos bien a Adrián para su Config.php. También me costó configurar el sitio en alwaysdata, porque al principio colgaba todo el repositorio de la carpeta pública y el código quedaba accesible desde el navegador.
+He aprendido a crear una base de datos y un usuario en un hosting, a ejecutar SQL, a conectarme por SSH y a desplegar con git clone y git pull. También he entendido por qué solo la carpeta web debe ser pública y el back-end debe quedar fuera.
+Lo que haría distinto: coordinarnos antes en la estructura de carpetas para no tener que moverlo todo después, y probar el despliegue desde el primer día en lugar de al final.
+
 
 VALORACIÓN INTEGRANTE 3 (Adrián, usuario dominguezobreroadrian):
 Me he encargado del controlador: el index.php, Controller.php y Config.php. 
