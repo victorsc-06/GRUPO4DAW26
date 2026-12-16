@@ -1,0 +1,29 @@
+HISTÓRICO DE TAREAS - GRUPO 4 DAW26
+Integrante 3: Adrián Domínguez Obrero (usuario dominguezobreroadrian)
+Integrantes del grupo: Víctor Sánchez Colorado, Alba Duque Crespo y Adrián Domínguez Obrero
+
+1. Creación del repositorio y de las ramas
+Víctor creó el repositorio público en GitHub (inicialmente con otro nombre, GRUPO4DAW25) y lo renombró a GRUPO4DAW26. Nos añadió como colaboradores. Cada uno trabajó en su propia rama: view (vista y front-end), Model (modelo) y controller (controlador, Config.php e index.php). Yo trabajé en la rama controller.
+
+2. Reparto del proyecto
+Víctor subió las plantillas y el front-end, Alba el modelo, y yo el controlador frontal (index.php), Controller.php y Config.php.
+
+3. Fusión en main y error de historias no relacionadas
+Al intentar fusionar las ramas en main, Git dio el error "unrelated histories", porque cada rama se había creado por separado y no compartía historia. Se resolvió con git merge --allow-unrelated-histories. También hubo conflictos en README.md y en Config.php, que se resolvieron conservando la versión correcta de cada archivo.
+
+4. Modificación de Config.php
+Con los datos que me dio Alba, cambié Config.php para conectar con la base de datos de alwaysdata: servidor, nombre de la base de datos, usuario y contraseña.
+
+5. Reestructuración y ajuste de rutas
+Se reorganizó el repositorio en las carpetas app/ y web/, como pide el enunciado. Tras mover los archivos, actualicé las rutas:
+- En web/index.php, los require_once pasaron a __DIR__ . '/../app/Config.php', '/../app/Model.php' y '/../app/Controller.php'.
+- En app/Controller.php, los require de las vistas pasaron de '/../view/templates/X.php' a '/templates/X.php'.
+
+6. Despliegue
+Alba hizo el despliegue en alwaysdata por SSH con Git, y puso como raíz del sitio la carpeta web/ para que el back-end no sea accesible desde el navegador.
+
+7. Pruebas
+Comprobamos que la aplicación carga y que funcionan las acciones: ver alimentos, insertar, buscar por nombre, buscar por energía, búsqueda combinada y wikialimentos.
+
+8. URL del proyecto desplegado
+https://albaduquecrespo.alwaysdata.net/grupo4/index.php 
