@@ -1,0 +1,52 @@
+INSTALACIÓN Y DESPLIEGUE - GRUPO 4 DAW26
+Integrante 2: Alba Duque Crespo (usuario aduque0)
+Hosting: alwaysdata (cuenta albaduquecrespo)
+
+1. Crear la base de datos
+En el panel de alwaysdata (Bases de datos > MySQL) se creó la base de datos albaduquecrespo_alimentos42026 y el usuario albaduquecrespo_alimentos con permisos sobre ella.
+
+2. Crear la tabla
+En phpMyAdmin, dentro de esa base de datos, se ejecutó en la pestaña SQL:
+
+CREATE TABLE `alimentos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(255) NOT NULL,
+  `energia` decimal(10,0) NOT NULL,
+  `proteina` decimal(10,0) NOT NULL,
+  `hidratocarbono` decimal(10,0) NOT NULL,
+  `fibra` decimal(10,0) NOT NULL,
+  `grasatotal` decimal(10,0) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+Después se insertaron alimentos de ejemplo (16 filas).
+
+3. Conectar por SSH
+ssh albaduquecrespo@ssh-albaduquecrespo.alwaysdata.net
+
+4. Clonar el repositorio
+mkdir -p ~/grupo4
+cd ~/grupo4
+git clone https://github.com/victorsc-06/GRUPO4DAW26.git
+
+El repositorio se coloca fuera de la carpeta pública ~/www, para que el back-end (carpeta app/, con Config.php y las credenciales) no sea accesible desde el navegador.
+
+5. Publicar solo la carpeta web
+Solo la carpeta web/ debe ser pública. Se creó un enlace simbólico dentro de www:
+ln -s ~/grupo4/GRUPO4DAW26/web ~/www/grupo4
+ls -l ~/www
+
+6. Actualizar el despliegue
+Cada vez que hay cambios en GitHub:
+cd ~/grupo4/GRUPO4DAW26
+git pull origin main
+
+7. Comprobaciones
+git status
+grep -n "require" web/index.php
+grep -n "require" app/Controller.php
+Los require de index.php apuntan a ../app/ y los de Controller.php a templates/.
+
+8. Resultado
+Aplicación desplegada: https://albaduquecrespo.alwaysdata.net/grupo4/index.php
+Comprobación de seguridad: https://albaduquecrespo.alwaysdata.net/grupo4/app/Config.php devuelve 404.
