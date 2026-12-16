@@ -10,6 +10,8 @@ Me he encargado de administrar el backend:
     - Despliegue del proyecto
 
 VALORACIÓN INTEGRANTE 3 (Adrián, usuario dominguezobreroadrian):
-Me he encargado de administrar el controlador de la siguiente manera:
-    - actualizar rutas que ya no existen
-    - cambiar conexión a la BBDD con datos proporcionados por el integrante 2
+Me he encargado del controlador: el index.php, Controller.php y Config.php. 
+Actualicé las rutas de los require que ya no existían tras repartir los archivos y cambié la conexión a la BBDD con los datos que me dio Alba.
+Lo más difícil fue encontrar los errores de rutas: al mover los archivos de carpeta, los require dejaban de funcionar y la web daba error. También hubo conflictos al fusionar mi rama con las de mis compañeros.
+He aprendido a usar __DIR__ para que las rutas funcionen sea cual sea la carpeta, a trabajar con ramas en Git y a resolver conflictos de fusión.
+Lo que haría distinto: acordar la estructura de carpetas entre los tres antes de empezar a programar, y probar la aplicación en local antes de subirla.
